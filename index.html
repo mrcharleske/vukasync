@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VukaSync - Digital Solutions &amp; Creative Services</title>
+  <meta name="description" content="VukaSync delivers cutting-edge creative branding, web development, and digital marketing solutions for 1000+ clients worldwide.">
+  <meta name="theme-color" content="#1A1A2E"><!-- Open Graph Tags -->
+  <meta property="og:title" content="VukaSync - Digital Solutions &amp; Creative Services">
+  <meta property="og:description" content="Transform your brand with VukaSync. 150+ projects, 1000+ happy clients.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/logo.png"><!-- JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "VukaSync",
+    "url": "https://vukasync.com",
+    "logo": "images/logo.png",
+    "description": "Digital Solutions & Creative Services",
+    "sameAs": [
+      "https://www.linkedin.com/in/afreach-creatives-9802a6372",
+      "https://x.com/AfreachCreative",
+      "https://www.facebook.com/share/1D4xPeLRkc/",
+      "https://www.instagram.com/afreach_creatives",
+      "https://www.tiktok.com/@afreach.creatives"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "Customer Service",
+      "telephone": "+254703579059",
+      "email": "afreachcreatives@gmail.com"
+    }
+  }
+  </script><!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png"><!-- Web Manifest for PWA -->
+  <link rel="manifest" href="manifest.json"><!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script><!-- Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script><!-- AOS (Animate On Scroll) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script><!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FYZL907RTJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FYZL907RTJ');
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      background: #1A1A2E;
+      color: #E8E8E8;
+    }
+
+    #app {
+      height: 100%;
+      width: 100%;
+      overflow: auto;
+    }
+
+    /* Theme Colors */
+    :root {
+      --dark-bg: #1A1A2E;
+      --accent: #00FF88;
+      --light-text: #E8E8E8;
+      --glass-bg: rgba(30, 30, 50, 0.7);
+      --glass-border: rgba(0, 255, 136, 0.2);
+    }
+
+    /* Glassmorphism */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+    }
+
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0F172A;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), #00CC66);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animated Gradient Background */
+    .animated-gradient {
+      background: linear-gradient(-45deg, #1A1A2E, #0F172A, #1A1A2E);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Button Styles */
+    .btn-primary {
+      background: var(--accent);
+      color: #1A1A2E;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 255, 136, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      padding: 12px 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent);
+      color: #1A1A2E;
+      box-shadow: 0 10px 25px rgba(0, 255, 136, 0.3);
+    }
+
+    /* Ripple Effect */
+    .btn-ripple {
+      position: relative;
+    }
+
+    .btn-ripple::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .btn-ripple:active::after {
+      animation: ripple 0.6s ease-out;
+    }
+
+    @keyframes ripple {
+      0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+      }
+      100% {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+      }
+    }
+
+    /* 3D Hover Effects */
+    .card-3d {
+      transition: all 0.3s ease;
+      perspective: 1000px;
+    }
+
+    .card-3d:hover {
+      transform: rotateX(5deg) rotateY(-5deg) translateZ(20px);
+      box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+    }
+
+    /* Stat Counter Animation */
+    .stat-counter {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* SVG Animation */
+    .svg-animate {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Sticky Nav */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    /* Smooth Section Transitions */
+    .section-transition {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.6s ease;
+    }
+
+    .section-transition[data-aos] {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .section-transition[data-aos].aos-animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 600px;
+      margin: auto;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Floating WhatsApp Widget */
+    .whatsapp-widget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      animation: bounce 2s infinite;
+    }
+
+    .whatsapp-btn {
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Loading Skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, #0F172A, #2A2A4A, #0F172A);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+    }
+
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Dark Mode Toggle */
+    .dark-mode-toggle {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .dark-mode-toggle:hover {
+      transform: rotate(20deg);
+    }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* Tech Stack Badges */
+    .tech-badge {
+      display: inline-block;
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin: 4px;
+    }
+
+    /* Logo Carousel */
+    .logo-carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 30px;
+      padding: 20px 0;
+      scroll-behavior: smooth;
+    }
+
+    .logo-carousel::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .logo-carousel::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .logo-item {
+      flex: 0 0 auto;
+      padding: 15px 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    .logo-item:hover {
+      background: rgba(0, 255, 136, 0.1);
+      border-color: var(--accent);
+    }
+
+    /* Code Snippet Animation */
+    .code-snippet {
+      background: #0F172A;
+      border-left: 4px solid var(--accent);
+      padding: 15px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-20px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .stat-counter {
+        font-size: 1.8rem;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-3d:hover {
+        transform: none;
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div id="app" class="h-full w-full"><!-- Sticky Navigation -->
+   <nav class="sticky-nav bg-opacity-80 bg-gray-900 border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+     <div class="flex items-center gap-2"><img src="images/logo.png" alt="VukaSync Logo" class="w-8 h-8" loading="lazy"> <span class="text-xl font-bold gradient-text">VukaSync</span>
+     </div><!-- Navigation Links -->
+     <div class="hidden md:flex gap-8"><a href="#home" class="hover:text-green-400 transition">Home</a> <a href="#about" class="hover:text-green-400 transition">About</a> <a href="#services" class="hover:text-green-400 transition">Services</a> <a href="#portfolio" class="hover:text-green-400 transition">Portfolio</a> <a href="#contact" class="hover:text-green-400 transition">Contact</a>
+     </div><!-- Dark Mode Toggle & Mobile Menu -->
+     <div class="flex items-center gap-4"><button id="darkModeToggle" class="dark-mode-toggle text-2xl">🌙</button> <button id="mobileMenuBtn" class="md:hidden text-2xl">☰</button>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-gray-800 border-t border-gray-700"><a href="#home" class="block px-4 py-3 hover:bg-gray-700">Home</a> <a href="#about" class="block px-4 py-3 hover:bg-gray-700">About</a> <a href="#services" class="block px-4 py-3 hover:bg-gray-700">Services</a> <a href="#portfolio" class="block px-4 py-3 hover:bg-gray-700">Portfolio</a> <a href="#contact" class="block px-4 py-3 hover:bg-gray-700">Contact</a>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="animated-gradient min-h-screen flex items-center justify-center py-20 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center"><!-- Hero Content -->
+     <div data-aos="fade-right" data-aos-duration="1000">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6"><span class="gradient-text">Transform Your Brand</span> <br>
+       With Digital Excellence</h1>
+      <p class="text-xl text-gray-300 mb-8 leading-relaxed">VukaSync delivers cutting-edge creative branding, web development, and digital marketing solutions for forward-thinking businesses.</p><!-- Split CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4"><button class="btn-primary btn-ripple" onclick="document.getElementById('contactForm').scrollIntoView({ behavior: 'smooth' })"> Start a Project </button> <button class="btn-secondary" onclick="document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' })"> See Portfolio </button>
+      </div><!-- Trust Bar -->
+      <div class="mt-12 pt-8 border-t border-gray-700">
+       <p class="text-sm text-gray-400 mb-4">TRUSTED BY INDUSTRY LEADERS</p>
+       <div class="flex gap-4 flex-wrap">
+        <div class="glass px-4 py-2">
+         <p class="stat-counter">150+</p>
+         <p class="text-sm text-gray-400">Projects Completed</p>
+        </div>
+        <div class="glass px-4 py-2">
+         <p class="stat-counter">1K+</p>
+         <p class="text-sm text-gray-400">Happy Clients</p>
+        </div>
+        <div class="glass px-4 py-2">
+         <p class="stat-counter">100%</p>
+         <p class="text-sm text-gray-400">Client Satisfaction</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Hero Image -->
+     <div data-aos="fade-left" data-aos-duration="1000" class="relative h-96 md:h-full"><img src="images/hero1.jpg" alt="Hero Section" class="rounded-lg w-full h-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #00FF88, #00CC66)'; this.alt='Image unavailable';">
+      <div class="absolute inset-0 rounded-lg bg-gradient-to-t from-black/50 to-transparent"></div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-4 bg-gray-900">
+    <div class="max-w-6xl mx-auto">
+     <div data-aos="fade-up" class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">About <span class="gradient-text">VukaSync</span></h2>
+      <p class="text-xl text-gray-300 max-w-3xl mx-auto">We're a team of creative visionaries and tech innovators transforming ideas into digital reality. With over a decade of experience, we've helped businesses scale, rebrand, and thrive in the digital ecosystem.</p>
+     </div><!-- Stats with Counters -->
+     <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-16">
+      <div data-aos="zoom-in" data-aos-delay="100" class="glass p-8 text-center rounded-lg">
+       <div class="stat-counter mb-2" data-target="150">
+        0
+       </div>
+       <p class="text-gray-300">Projects Delivered</p>
+      </div>
+      <div data-aos="zoom-in" data-aos-delay="200" class="glass p-8 text-center rounded-lg">
+       <div class="stat-counter mb-2" data-target="1000">
+        0
+       </div>
+       <p class="text-gray-300">Satisfied Clients</p>
+      </div>
+      <div data-aos="zoom-in" data-aos-delay="300" class="glass p-8 text-center rounded-lg">
+       <div class="stat-counter mb-2" data-target="45">
+        0
+       </div>
+       <p class="text-gray-300">Team Members</p>
+      </div>
+      <div data-aos="zoom-in" data-aos-delay="400" class="glass p-8 text-center rounded-lg">
+       <div class="stat-counter mb-2" data-target="12">
+        0
+       </div>
+       <p class="text-gray-300">Years Experience</p>
+      </div>
+     </div><!-- Tech Stack -->
+     <div data-aos="fade-up" class="mb-16">
+      <h3 class="text-2xl font-bold mb-6 text-center">Our Tech Stack</h3>
+      <div class="flex flex-wrap justify-center gap-3"><span class="tech-badge">React</span> <span class="tech-badge">Next.js</span> <span class="tech-badge">Vue.js</span> <span class="tech-badge">Node.js</span> <span class="tech-badge">Python</span> <span class="tech-badge">AWS</span> <span class="tech-badge">Firebase</span> <span class="tech-badge">PostgreSQL</span> <span class="tech-badge">MongoDB</span> <span class="tech-badge">Docker</span>
+      </div>
+     </div><!-- Client Logos -->
+     <div data-aos="fade-up">
+      <h3 class="text-2xl font-bold mb-8 text-center">Our Clients</h3>
+      <div class="logo-carousel">
+       <div class="logo-item">
+        Blessed Nation Ambassadors
+       </div>
+       <div class="logo-item">
+        VukaBizz
+       </div>
+       <div class="logo-item">
+        Pillars Of Hope
+       </div>
+       <div class="logo-item">
+        Riserig
+       </div>
+       <div class="logo-item">
+        Rimora
+       </div>
+       <div class="logo-item">
+        Pesatip
+       </div>
+       <div class="logo-item">
+        Lydia Waweru
+       </div>
+       <div class="logo-item">
+        Lypach Investments
+       </div>
+       <div class="logo-item">
+        Gataka Shoe Complex
+       </div>
+       <div class="logo-item">
+        Epic Outings Experience
+       </div>
+       <div class="logo-item">
+        Rise Africa
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Services Section -->
+   <section id="services" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div data-aos="fade-up" class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Our <span class="gradient-text">Services</span></h2>
+      <p class="text-xl text-gray-300 max-w-3xl mx-auto">Comprehensive digital solutions designed to elevate your brand and drive growth.</p>
+     </div><!-- Bento Grid Services -->
+     <div class="bento-grid"><!-- Creative & Branding -->
+      <div data-aos="fade-up" data-aos-delay="100" class="card-3d glass p-8 rounded-lg hover:border-green-400 border border-gray-700 transition">
+       <div class="text-4xl mb-4">
+        🎨
+       </div>
+       <h3 class="text-2xl font-bold mb-4">Creative &amp; Branding</h3>
+       <ul class="text-gray-300 space-y-2 mb-6">
+        <li>✓ Logo Design</li>
+        <li>✓ Brand Identity Kits</li>
+        <li>✓ Flyers &amp; Posters</li>
+        <li>✓ Social Media Graphics</li>
+       </ul><button class="btn-secondary w-full text-sm" onclick="openQuoteModal('Creative &amp; Branding')">Get a Quote</button>
+      </div><!-- Web & App Development -->
+      <div data-aos="fade-up" data-aos-delay="200" class="card-3d glass p-8 rounded-lg hover:border-green-400 border border-gray-700 transition md:row-span-2">
+       <div class="text-4xl mb-4">
+        💻
+       </div>
+       <h3 class="text-2xl font-bold mb-4">Web &amp; App Development</h3>
+       <ul class="text-gray-300 space-y-2 mb-6">
+        <li>✓ Progressive Web Apps (PWAs)</li>
+        <li>✓ E-commerce Stores</li>
+        <li>✓ Custom Web Applications</li>
+        <li>✓ Landing Pages</li>
+        <li>✓ Mobile Apps</li>
+        <li>✓ API Development</li>
+       </ul><button class="btn-secondary w-full text-sm" onclick="openQuoteModal('Web &amp; App Development')">Get a Quote</button>
+      </div><!-- Website & App Maintenance -->
+      <div data-aos="fade-up" data-aos-delay="300" class="card-3d glass p-8 rounded-lg hover:border-green-400 border border-gray-700 transition">
+       <div class="text-4xl mb-4">
+        🔧
+       </div>
+       <h3 class="text-2xl font-bold mb-4">Maintenance &amp; Support</h3>
+       <ul class="text-gray-300 space-y-2 mb-6">
+        <li>✓ Content Updates</li>
+        <li>✓ Bug Fixing</li>
+        <li>✓ Feature Additions</li>
+        <li>✓ Security Services</li>
+       </ul><button class="btn-secondary w-full text-sm" onclick="openQuoteModal('Maintenance &amp; Support')">Get a Quote</button>
+      </div><!-- Digital Marketing & PR -->
+      <div data-aos="fade-up" data-aos-delay="400" class="card-3d glass p-8 rounded-lg hover:border-green-400 border border-gray-700 transition">
+       <div class="text-4xl mb-4">
+        📱
+       </div>
+       <h3 class="text-2xl font-bold mb-4">Digital Marketing &amp; PR</h3>
+       <ul class="text-gray-300 space-y-2 mb-6">
+        <li>✓ Social Media Management</li>
+        <li>✓ Online PR &amp; Campaigns</li>
+        <li>✓ SEO &amp; Content Strategy</li>
+        <li>✓ Growth Hacking</li>
+       </ul><button class="btn-secondary w-full text-sm" onclick="openQuoteModal('Digital Marketing &amp; PR')">Get a Quote</button>
+      </div><!-- Business Systems -->
+      <div data-aos="fade-up" data-aos-delay="500" class="card-3d glass p-8 rounded-lg hover:border-green-400 border border-gray-700 transition">
+       <div class="text-4xl mb-4">
+        ⚙️
+       </div>
+       <h3 class="text-2xl font-bold mb-4">Business Systems</h3>
+       <ul class="text-gray-300 space-y-2 mb-6">
+        <li>✓ CRM Implementation</li>
+        <li>✓ Workflow Automation</li>
+        <li>✓ Process Optimization</li>
+        <li>✓ Integration Services</li>
+       </ul><button class="btn-secondary w-full text-sm" onclick="openQuoteModal('Business Systems')">Get a Quote</button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Portfolio Section -->
+   <section id="portfolio" class="py-20 px-4 bg-gray-900">
+    <div class="max-w-6xl mx-auto">
+     <div data-aos="fade-up" class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Featured <span class="gradient-text">Projects</span></h2>
+      <p class="text-xl text-gray-300 max-w-3xl mx-auto">Explore some of our most impactful work across various industries and technologies.</p>
+     </div><!-- Portfolio Grid -->
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Project 1 -->
+      <div data-aos="zoom-in" data-aos-delay="100" class="card-3d glass rounded-lg overflow-hidden group cursor-pointer" onclick="openPortfolioModal(1)"><img src="images/hero2.jpg" alt="VukaBizz Rebrand" class="w-full h-64 object-cover group-hover:scale-110 transition duration-300" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #00FF88, #00CC66)'; this.alt='Image unavailable';">
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-2">VukaBizz E-Commerce Platform</h3>
+        <p class="text-gray-400 text-sm mb-4">Complete redesign and development of e-commerce platform with PWA technology.</p><button class="text-green-400 text-sm font-semibold hover:text-green-300">Learn More →</button>
+       </div>
+      </div><!-- Project 2 -->
+      <div data-aos="zoom-in" data-aos-delay="200" class="card-3d glass rounded-lg overflow-hidden group cursor-pointer" onclick="openPortfolioModal(2)"><img src="images/hero3.jpg" alt="Rise Africa Campaign" class="w-full h-64 object-cover group-hover:scale-110 transition duration-300" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #00FF88, #00CC66)'; this.alt='Image unavailable';">
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-2">Rise Africa Digital Campaign</h3>
+        <p class="text-gray-400 text-sm mb-4">Comprehensive branding and digital marketing strategy that increased engagement by 300%.</p><button class="text-green-400 text-sm font-semibold hover:text-green-300">Learn More →</button>
+       </div>
+      </div><!-- Project 3 -->
+      <div data-aos="zoom-in" data-aos-delay="300" class="card-3d glass rounded-lg overflow-hidden group cursor-pointer" onclick="openPortfolioModal(3)"><img src="images/hero4.jpg" alt="Pesatip Brand Identity" class="w-full h-64 object-cover group-hover:scale-110 transition duration-300" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #00FF88, #00CC66)'; this.alt='Image unavailable';">
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-2">Pesatip Brand Identity</h3>
+        <p class="text-gray-400 text-sm mb-4">Full brand identity system with logo, guidelines, and visual language.</p><button class="text-green-400 text-sm font-semibold hover:text-green-300">Learn More →</button>
+       </div>
+      </div><!-- Project 4 -->
+      <div data-aos="zoom-in" data-aos-delay="400" class="card-3d glass rounded-lg overflow-hidden group cursor-pointer" onclick="openPortfolioModal(4)"><img src="images/logo.png" alt="Gataka Shoe Complex Website" class="w-full h-64 object-cover group-hover:scale-110 transition duration-300 bg-gray-800" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #00FF88, #00CC66)'; this.alt='Image unavailable';">
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-2">Gataka Shoe Complex Website</h3>
+        <p class="text-gray-400 text-sm mb-4">Modern e-commerce platform with inventory management and payment integration.</p><button class="text-green-400 text-sm font-semibold hover:text-green-300">Learn More →</button>
+       </div>
+      </div><!-- Project 5 -->
+      <div data-aos="zoom-in" data-aos-delay="500" class="card-3d glass rounded-lg overflow-hidden group cursor-pointer" onclick="openPortfolioModal(5)"><img src="images/logo.png" alt="Epic Outings App" class="w-full h-64 object-cover group-hover:scale-110 transition duration-300 bg-gray-800" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #00FF88, #00CC66)'; this.alt='Image unavailable';">
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-2">Epic Outings Mobile App</h3>
+        <p class="text-gray-400 text-sm mb-4">Travel &amp; events booking app with real-time notifications and social features.</p><button class="text-green-400 text-sm font-semibold hover:text-green-300">Learn More →</button>
+       </div>
+      </div><!-- Project 6 -->
+      <div data-aos="zoom-in" data-aos-delay="600" class="card-3d glass rounded-lg overflow-hidden group cursor-pointer" onclick="openPortfolioModal(6)"><img src="images/logo.png" alt="Blessed Nation Website" class="w-full h-64 object-cover group-hover:scale-110 transition duration-300 bg-gray-800" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #00FF88, #00CC66)'; this.alt='Image unavailable';">
+       <div class="p-6">
+        <h3 class="text-xl font-bold mb-2">Blessed Nation Community Portal</h3>
+        <p class="text-gray-400 text-sm mb-4">Interactive community platform with messaging, events, and resource sharing.</p><button class="text-green-400 text-sm font-semibold hover:text-green-300">Learn More →</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonials Section -->
+   <section class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div data-aos="fade-up" class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">What Our <span class="gradient-text">Clients Say</span></h2>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8"><!-- Testimonial 1 -->
+      <div data-aos="zoom-in" data-aos-delay="100" class="glass p-8 rounded-lg">
+       <div class="flex items-center gap-4 mb-4"><img src="images/elite.jpg" alt="Client" class="w-12 h-12 rounded-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #00FF88, #00CC66)'; this.alt='Image unavailable';">
+        <div>
+         <h4 class="font-bold">Elite Solutions</h4>
+         <p class="text-xs text-gray-400">CEO, Tech Startup</p>
+        </div>
+       </div>
+       <p class="text-gray-300 mb-4">"VukaSync transformed our digital presence completely. Their team was professional, innovative, and delivered beyond our expectations."</p>
+       <div class="text-green-400">
+        ★★★★★
+       </div>
+      </div><!-- Testimonial 2 -->
+      <div data-aos="zoom-in" data-aos-delay="200" class="glass p-8 rounded-lg">
+       <div class="flex items-center gap-4 mb-4"><img src="images/grace.png" alt="Client" class="w-12 h-12 rounded-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #00FF88, #00CC66)'; this.alt='Image unavailable';">
+        <div>
+         <h4 class="font-bold">Grace Innovations</h4>
+         <p class="text-xs text-gray-400">Founder, Creative Agency</p>
+        </div>
+       </div>
+       <p class="text-gray-300 mb-4">"The team at VukaSync understands business goals and translates them into stunning digital solutions. Highly recommended!"</p>
+       <div class="text-green-400">
+        ★★★★★
+       </div>
+      </div><!-- Testimonial 3 -->
+      <div data-aos="zoom-in" data-aos-delay="300" class="glass p-8 rounded-lg">
+       <div class="flex items-center gap-4 mb-4"><img src="images/lydia.jpg" alt="Client" class="w-12 h-12 rounded-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #00FF88, #00CC66)'; this.alt='Image unavailable';">
+        <div>
+         <h4 class="font-bold">Lydia Waweru</h4>
+         <p class="text-xs text-gray-400">Director, Business Growth</p>
+        </div>
+       </div>
+       <p class="text-gray-300 mb-4">"Working with VukaSync was a game-changer for our company. Their attention to detail and customer support is unmatched."</p>
+       <div class="text-green-400">
+        ★★★★★
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Cost Calculator Section -->
+   <section class="py-20 px-4 bg-gray-900">
+    <div class="max-w-4xl mx-auto" data-aos="fade-up">
+     <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Estimate Your <span class="gradient-text">Project Cost</span></h2>
+      <p class="text-gray-300">Get a quick estimate for your project needs.</p>
+     </div>
+     <div class="glass p-8 rounded-lg">
+      <div class="space-y-6"><!-- Service Type -->
+       <div><label class="block text-sm font-semibold mb-2">Project Type</label> <select id="serviceType" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:border-green-400 focus:outline-none text-white"> <option>Creative &amp; Branding</option> <option>Web &amp; App Development</option> <option>Digital Marketing</option> <option>Maintenance &amp; Support</option> <option>Business Systems</option> </select>
+       </div><!-- Scope -->
+       <div><label class="block text-sm font-semibold mb-2">Project Scope</label>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3"><label class="flex items-center cursor-pointer"> <input type="radio" name="scope" value="small" checked class="mr-2"> <span class="text-sm">Small</span> </label> <label class="flex items-center cursor-pointer"> <input type="radio" name="scope" value="medium" class="mr-2"> <span class="text-sm">Medium</span> </label> <label class="flex items-center cursor-pointer"> <input type="radio" name="scope" value="large" class="mr-2"> <span class="text-sm">Large</span> </label>
+        </div>
+       </div><!-- Timeline -->
+       <div><label class="block text-sm font-semibold mb-2">Preferred Timeline</label> <select class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:border-green-400 focus:outline-none text-white"> <option>1-2 weeks</option> <option>2-4 weeks</option> <option>1-2 months</option> <option>2-3 months</option> <option>3+ months</option> </select>
+       </div><!-- Result -->
+       <div class="bg-gradient-to-r from-green-500/10 to-green-400/10 border border-green-400/30 rounded-lg p-6 mt-8">
+        <p class="text-sm text-gray-300 mb-2">Estimated Project Cost</p>
+        <div class="text-3xl font-bold text-green-400" id="estimatedCost">
+         Contact for Quote
+        </div>
+        <p class="text-xs text-gray-400 mt-2">*Final pricing depends on specific requirements</p>
+       </div><!-- CTA Button --> <button class="btn-primary w-full mt-6" onclick="document.getElementById('contactForm').scrollIntoView({ behavior: 'smooth' })"> Get Detailed Quote </button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto" data-aos="fade-up">
+     <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready to <span class="gradient-text">Get Started?</span></h2>
+      <p class="text-xl text-gray-300">Let's discuss your project and create something amazing together.</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12"><!-- Contact Info -->
+      <div class="space-y-8">
+       <div class="glass p-6 rounded-lg">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="text-2xl text-green-400">
+          📞
+         </div>
+         <div>
+          <h3 class="font-semibold mb-1">WhatsApp &amp; Phone</h3><a href="https://wa.me/254703579059" class="text-green-400 hover:text-green-300">+254 703 579 059</a>
+         </div>
+        </div>
+       </div>
+       <div class="glass p-6 rounded-lg">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="text-2xl text-green-400">
+          📧
+         </div>
+         <div>
+          <h3 class="font-semibold mb-1">Email</h3><a href="mailto:afreachcreatives@gmail.com" class="text-green-400 hover:text-green-300">afreachcreatives@gmail.com</a>
+         </div>
+        </div>
+       </div>
+       <div class="space-y-4">
+        <h3 class="font-semibold">Follow Us</h3>
+        <div class="flex gap-4"><a href="https://www.linkedin.com/in/afreach-creatives-9802a6372" target="_blank" rel="noopener noreferrer" class="glass p-3 rounded-lg hover:bg-green-400/10 transition"> <span>LinkedIn</span> </a> <a href="https://x.com/AfreachCreative" target="_blank" rel="noopener noreferrer" class="glass p-3 rounded-lg hover:bg-green-400/10 transition"> <span>X</span> </a> <a href="https://www.facebook.com/share/1D4xPeLRkc/" target="_blank" rel="noopener noreferrer" class="glass p-3 rounded-lg hover:bg-green-400/10 transition"> <span>Facebook</span> </a> <a href="https://www.instagram.com/afreach_creatives" target="_blank" rel="noopener noreferrer" class="glass p-3 rounded-lg hover:bg-green-400/10 transition"> <span>Instagram</span> </a>
+        </div>
+       </div>
+      </div><!-- Contact Form -->
+      <div id="contactForm" class="glass p-8 rounded-lg">
+       <form id="quoteForm" class="space-y-4">
+        <div><label class="block text-sm font-semibold mb-2">Your Name</label> <input type="text" name="name" required class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:border-green-400 focus:outline-none text-white" placeholder="John Doe">
+        </div>
+        <div><label class="block text-sm font-semibold mb-2">Email Address</label> <input type="email" name="email" required class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:border-green-400 focus:outline-none text-white" placeholder="john@example.com">
+        </div>
+        <div><label class="block text-sm font-semibold mb-2">Service Needed</label> <select name="service" required class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:border-green-400 focus:outline-none text-white"> <option value="">Select a service...</option> <option>Creative &amp; Branding</option> <option>Web &amp; App Development</option> <option>Digital Marketing &amp; PR</option> <option>Maintenance &amp; Support</option> <option>Business Systems</option> </select>
+        </div>
+        <div><label class="block text-sm font-semibold mb-2">Project Description</label> <textarea name="message" required class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:border-green-400 focus:outline-none text-white h-24 resize-none" placeholder="Tell us about your project..."></textarea>
+        </div>
+        <div><label class="flex items-center cursor-pointer"> <input type="checkbox" name="whatsapp" class="mr-2 w-4 h-4 accent-green-400"> <span class="text-sm">Prefer WhatsApp contact</span> </label>
+        </div><button type="submit" class="btn-primary w-full btn-ripple"> Send Inquiry </button>
+        <p class="text-xs text-gray-400 text-center">We'll respond within 24 hours</p>
+       </form>
+      </div>
+     </div>
+    </div>
+   </section><!-- Quote Modal -->
+   <div id="quoteModal" class="modal">
+    <div class="modal-content">
+     <div class="flex justify-between items-center mb-6">
+      <h3 class="text-2xl font-bold">Get a Quote</h3><button onclick="closeQuoteModal()" class="text-2xl cursor-pointer">✕</button>
+     </div>
+     <p class="text-gray-300 mb-6">Service: <span id="modalService" class="text-green-400 font-semibold"></span></p>
+     <form id="quoteFormModal" class="space-y-4"><input type="text" name="name" placeholder="Your Name" required class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-white"> <input type="email" name="email" placeholder="Your Email" required class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-white"> <input type="tel" name="phone" placeholder="Phone Number" required class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-white"> <textarea name="details" placeholder="Project Details" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-white h-24 resize-none"></textarea> <button type="submit" class="btn-primary w-full">Request Quote</button>
+     </form>
+    </div>
+   </div><!-- Portfolio Modal -->
+   <div id="portfolioModal" class="modal">
+    <div class="modal-content max-w-2xl"><button onclick="closePortfolioModal()" class="text-2xl cursor-pointer mb-4">✕</button> <img id="portfolioImage" src="" alt="" class="w-full rounded-lg mb-6" loading="lazy">
+     <h2 id="portfolioTitle" class="text-3xl font-bold mb-4"></h2>
+     <p id="portfolioDesc" class="text-gray-300 mb-6"></p>
+     <div class="flex gap-4"><button class="btn-primary" onclick="whatsappInquiry()">Contact on WhatsApp</button> <button class="btn-secondary" onclick="closePortfolioModal()">Close</button>
+     </div>
+    </div>
+   </div><!-- WhatsApp Widget -->
+   <div class="whatsapp-widget"><a href="https://wa.me/254703579059" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" title="Chat on WhatsApp"> 💬 </a>
+   </div><!-- Footer -->
+   <footer class="bg-gray-900 border-t border-gray-800 py-8 px-4">
+    <div class="max-w-6xl mx-auto text-center text-gray-400">
+     <p class="mb-4">© 2024 VukaSync. All rights reserved.</p>
+     <p class="text-sm">Transforming ideas into digital reality | Based in Kenya 🇰🇪</p>
+    </div>
+   </footer>
+  </div><!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').then(registration => {
+        console.log('Service Worker registered:', registration);
+      }).catch(error => {
+        console.log('Service Worker registration failed:', error);
+      });
+    }
+  </script><!-- Main Application Script -->
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Stat Counter Animation
+    const countUp = (element, target, duration = 2000) => {
+      let current = 0;
+      const increment = target / (duration / 16);
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target.toLocaleString();
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current).toLocaleString();
+        }
+      }, 16);
+    };
+
+    const observeCounters = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+          const target = parseInt(entry.target.getAttribute('data-target'));
+          countUp(entry.target, target);
+          entry.target.classList.add('counted');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-target]').forEach(el => {
+      observeCounters.observe(el);
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    // Dark Mode Toggle (visual only - actual theme is dark)
+    let isDarkMode = true;
+    document.getElementById('darkModeToggle').addEventListener('click', function() {
+      isDarkMode = !isDarkMode;
+      this.textContent = isDarkMode ? '🌙' : '☀️';
+      document.getElementById('app').style.opacity = '0.95';
+      setTimeout(() => {
+        document.getElementById('app').style.opacity = '1';
+      }, 100);
+    });
+
+    // Quote Modal
+    function openQuoteModal(service) {
+      document.getElementById('modalService').textContent = service;
+      document.getElementById('quoteModal').classList.add('active');
+    }
+
+    function closeQuoteModal() {
+      document.getElementById('quoteModal').classList.remove('active');
+    }
+
+    // Portfolio Modal Data
+    const portfolioData = {
+      1: {
+        title: 'VukaBizz E-Commerce Platform',
+        desc: 'Complete redesign and development of e-commerce platform with PWA technology, inventory management, and seamless payment integration. Result: 250% increase in online sales.',
+        image: 'images/hero2.jpg'
+      },
+      2: {
+        title: 'Rise Africa Digital Campaign',
+        desc: 'Comprehensive branding and digital marketing strategy including social media content, paid advertising, and SEO optimization. Result: 300% engagement growth.',
+        image: 'images/hero3.jpg'
+      },
+      3: {
+        title: 'Pesatip Brand Identity',
+        desc: 'Full brand identity system including logo design, brand guidelines, visual language, and marketing collateral. Result: Strong brand recognition.',
+        image: 'images/hero4.jpg'
+      },
+      4: {
+        title: 'Gataka Shoe Complex Website',
+        desc: 'Modern e-commerce platform with advanced product filtering, inventory management, and customer dashboard. Result: Streamlined operations.',
+        image: 'images/logo.png'
+      },
+      5: {
+        title: 'Epic Outings Mobile App',
+        desc: 'Travel & events booking app with real-time notifications, social sharing, and secure payment processing. Result: 50K+ active users.',
+        image: 'images/logo.png'
+      },
+      6: {
+        title: 'Blessed Nation Community Portal',
+        desc: 'Interactive community platform with messaging, event management, and resource sharing. Result: 10K+ active community members.',
+        image: 'images/logo.png'
+      }
+    };
+
+    function openPortfolioModal(projectId) {
+      const project = portfolioData[projectId];
+      document.getElementById('portfolioTitle').textContent = project.title;
+      document.getElementById('portfolioDesc').textContent = project.desc;
+      document.getElementById('portfolioImage').src = project.image;
+      document.getElementById('portfolioModal').classList.add('active');
+    }
+
+    function closePortfolioModal() {
+      document.getElementById('portfolioModal').classList.remove('active');
+    }
+
+    // Close modals on background click
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+    });
+
+    // WhatsApp Inquiry
+    function whatsappInquiry() {
+      const message = `Hi VukaSync! I'm interested in learning more about your services.`;
+      window.open(`https://wa.me/254703579059?text=${encodeURIComponent(message)}`, '_blank');
+    }
+
+    // Form Submission (Formspree)
+    document.getElementById('quoteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(e.target);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        service: formData.get('service'),
+        message: formData.get('message'),
+        whatsapp: formData.get('whatsapp') ? 'Yes' : 'No'
+      };
+
+      try {
+        const response = await fetch('https://formspree.io/f/mjkedvkg', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+          alert('Quote request sent! We\'ll contact you within 24 hours.');
+          e.target.reset();
+        } else {
+          alert('Error sending form. Please try again.');
+        }
+      } catch (error) {
+        console.error('Form submission error:', error);
+        alert('Error sending form. Please try again.');
+      }
+    });
+
+    // Quote Form Modal Submission
+    document.getElementById('quoteFormModal').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const service = document.getElementById('modalService').textContent;
+      const formData = new FormData(e.target);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        service: service,
+        details: formData.get('details'),
+        source: 'Quote Modal'
+      };
+
+      try {
+        const response = await fetch('https://formspree.io/f/mjkedvkg', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+          alert('Quote request sent! We\'ll contact you within 24 hours.');
+          closeQuoteModal();
+          e.target.reset();
+        } else {
+          alert('Error sending form. Please try again.');
+        }
+      } catch (error) {
+        console.error('Form submission error:', error);
+        alert('Error sending form. Please try again.');
+      }
+    });
+
+    // Cost Calculator
+    const serviceMultipliers = {
+      'Creative & Branding': { small: 3000, medium: 7500, large: 15000 },
+      'Web & App Development': { small: 8000, medium: 20000, large: 50000 },
+      'Digital Marketing': { small: 2000, medium: 5000, large: 12000 },
+      'Maintenance & Support': { small: 1000, medium: 2500, large: 5000 },
+      'Business Systems': { small: 5000, medium: 12000, large: 30000 }
+    };
+
+    const updateCostEstimate = () => {
+      const service = document.getElementById('serviceType').value;
+      const scope = document.querySelector('input[name="scope"]:checked').value;
+      const estimate = serviceMultipliers[service][scope];
+      document.getElementById('estimatedCost').textContent = `KES ${estimate.toLocaleString()}`;
+    };
+
+    document.getElementById('serviceType').addEventListener('change', updateCostEstimate);
+    document.querySelectorAll('input[name="scope"]').forEach(radio => {
+      radio.addEventListener('change', updateCostEstimate);
+    });
+
+    // Initialize estimate
+    updateCostEstimate();
+
+    // Recalculate Lucide icons after content loads
+    setTimeout(() => {
+      lucide.createIcons();
+    }, 100);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f1526c3278f26ab',t:'MTc3NzAzNDE2NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
